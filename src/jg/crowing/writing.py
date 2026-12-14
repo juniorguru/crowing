@@ -73,7 +73,8 @@ def write_reel(
     """Glue ``frames`` into a ``reel.mp4`` slideshow with music, ``durations`` seconds each.
 
     Consecutive slides swipe-cut into each other over ``transition_seconds``, instead
-    of a hard cut.
+    of a hard cut. The first frame is also saved as ``reel-thumbnail.png`` to upload as
+    the video's cover, since YouTube's own frame picker offers mid-transition frames.
     """
     total = reel_total_seconds(durations, transition_seconds)
     if total >= REEL_MAX_SECONDS:
@@ -82,6 +83,7 @@ def write_reel(
             "by choosing a section with fewer or shorter paragraphs"
         )
     path = output_dir / "reel.mp4"
+    frames[0].save(output_dir / "reel-thumbnail.png")
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_path = Path(tmp_dir)
         silent = tmp_path / "reel-silent.mp4"

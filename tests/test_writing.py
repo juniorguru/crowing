@@ -48,6 +48,13 @@ def test_write_reel_is_named_reel_mp4(frames, tmp_path):
     assert write_reel(frames, tmp_path, [3, 4, 4], fps=5) == tmp_path / "reel.mp4"
 
 
+def test_write_reel_saves_the_first_frame_as_thumbnail(frames, tmp_path):
+    write_reel(frames, tmp_path, [3, 4, 4], fps=5)
+    thumbnail = Image.open(tmp_path / "reel-thumbnail.png")
+    assert thumbnail.size == (REEL_WIDTH, REEL_HEIGHT)
+    assert thumbnail.convert("RGB").getpixel((0, 0)) == (255, 250, 114)  # #fffa72
+
+
 def test_write_reel_lasts_the_sum_of_its_durations(frames, tmp_path):
     path = write_reel(frames, tmp_path, [3, 4, 4], fps=5)
     reader = imageio.get_reader(path)

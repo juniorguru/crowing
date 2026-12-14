@@ -293,6 +293,7 @@ $ crowing "https://junior.guru/handbook/git/#reseni-problemu-s-gitem"
 
 - Takes the square images and glues them into a slideshow video, `reel.mp4`, next to the images
 - Vertical 9:16, 1080×1920px
+- The first frame of the video is also saved as `reel-thumbnail.png` next to the video, to be uploaded as its cover, because YouTube suggests only frames from the middle of transitions
 - Each square slide is centered on the 9:16 canvas, padded above and below with that slide's own background colour, so it stays seamless and full-bleed
 - The last call to action image is slightly different:
   - It is 2:3, with equal vertical gaps between the logo, the teaser text, and the button (and any other subsequent blocks, if present); the gaps absorb all slack so the content spans the card from top to bottom
