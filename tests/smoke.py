@@ -52,16 +52,25 @@ def check_example(url: str, expected_dir: Path, output_dir: Path) -> None:
     assert result.returncode == 0, result.stderr or result.stdout
 
     created = output_dir / expected_dir
-    images = sorted(p.name for p in created.glob("*.png"))
+    images = sorted(p.name for p in created.glob("[0-9][0-9].png"))
     assert len(images) >= 3, f"expected at least intro + paragraph + CTA, got {images}"
     assert images == [f"{i:02d}.png" for i in range(1, len(images) + 1)], images
     assert (created / "carousel.pdf").exists(), "carousel.pdf was not created"
     reel = created / "reel.mp4"
     assert reel.exists() and reel.stat().st_size > 0, "reel.mp4 was not created"
+    assert (created / "reel-thumbnail.png").exists(), (
+        "reel-thumbnail.png was not created"
+    )
+    assert sorted(p.name for p in created.glob("*.png")) == [
+        *images,
+        "reel-thumbnail.png",
+    ]
     post = tomllib.loads((created / "post.toml").read_text(encoding="utf-8"))
     assert post["title"] and post["text"]
     assert post["tags"] == ["programovani", "juniorguru"]
-    print(f"{url} produced {len(images)} images, carousel.pdf, reel.mp4 and post.toml")
+    print(
+        f"{url} produced {len(images)} images, carousel.pdf, reel.mp4, its thumbnail and post.toml"
+    )
 
 
 def main() -> None:
